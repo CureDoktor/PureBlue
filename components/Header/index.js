@@ -1,139 +1,109 @@
 import Link from "next/link";
-import Head from "next/head";
-import React from "react";
-import {
-  Col,
-  Container,
-  FormSelect,
-  Image,
-  Navbar,
-  Nav,
-  NavDropdown,
-  Button,
-  Row,
-} from "react-bootstrap";
-import { CaretDownFill, List } from "react-bootstrap-icons";
+import React, { useEffect, useState } from "react";
+import { Container, Image, Navbar, Nav } from "react-bootstrap";
 import styles from "./styles.module.scss";
-import Router, { useRouter } from "next/router";
+import { useRouter } from "next/router";
 import { searchParamsUrl } from "../searchParams";
+import { fontVars } from "../Redesign/fonts";
+
 export default function Header(props) {
   const router = useRouter();
+  const [scrolled, setScrolled] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
   const sentToLogin = () => {
     props.logout();
   };
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close the mobile menu after navigating.
+  useEffect(() => {
+    setExpanded(false);
+  }, [router.asPath]);
+
+  const isActive = (path) =>
+    path === "/" ? router.pathname === "/" : router.pathname.startsWith(path);
+
+  const links = [
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About Us" },
+    { href: "/faq", label: "FAQs" },
+    { href: "/contact", label: "Contact" },
+  ];
+
   return (
     <>
-      <Navbar sticky="top" expand="lg" className={styles.container}>
+      <Navbar
+        sticky="top"
+        expand="lg"
+        expanded={expanded}
+        onToggle={setExpanded}
+        className={`${styles.container} ${scrolled ? styles.scrolled : ""} ${fontVars}`}
+      >
         <Container className={styles.navbar}>
-          <Link href={"/" + searchParamsUrl()}>
+          <Link href={"/" + searchParamsUrl()} className={styles.brand}>
             <Image
               src="/assets/homepage/logo.png"
-              alt="Proselect logo"
+              alt="PureBlue Telehealth"
               className={styles.logo}
             />
           </Link>
           <div className={styles.tablet}>
-            <Navbar.Toggle>
-              <img
-                aria-controls="basic-navbar-nav"
-                src="/assets/moreOptionsIcon.png"
-                alt="Proselect logo"
-                className={styles.toggle}
-              />
+            <Navbar.Toggle aria-controls="basic-navbar-nav" className={styles.toggleBtn}>
+              <span className={`${styles.burger} ${expanded ? styles.burgerOpen : ""}`} aria-hidden="true">
+                <span />
+                <span />
+              </span>
+              <span className="visually-hidden">Menu</span>
             </Navbar.Toggle>
           </div>
           <Navbar.Collapse id="basic-navbar-nav" className={styles.collapse}>
             <Nav className={styles.nav}>
-              {/* <NavDropdown
-              title={
-                <>
-                  Test one
-                  <CaretDownFill style={{ fontSize: 12, marginLeft: 5 }} />
-                </>
-              }
-              id="basic-nav-dropdown"
-              className={styles.link}
-            >
-              <Link href="/car-insurance" passHref>
-                <NavDropdown.Item className={styles.dropdownLink}>
-                  Test one
-                </NavDropdown.Item>
-              </Link>
-              <Link href="/company-insurance" passHref>
-                <NavDropdown.Item className={styles.dropdownLink}>
-                  Test one
-                </NavDropdown.Item>
-              </Link>
-              <Link href="/household-insurance" passHref>
-                <NavDropdown.Item className={styles.dropdownLink}>
-                  Test one
-                </NavDropdown.Item> 
-              </Link>
-              <Link href="/legal-expenses-insurance" passHref>
-                <NavDropdown.Item className={styles.dropdownLink}>
-                  Test one
-                </NavDropdown.Item>
-              </Link>
-              <Link href="/life-insurance" passHref>
-                <NavDropdown.Item className={styles.dropdownLink}>
-                  Test one  
-                </NavDropdown.Item>
-              </Link>
-            </NavDropdown> */}
-              <Link className={styles.link} href={"/" + searchParamsUrl()}>
-                Home
-              </Link>
-              <Link
-                className={styles.link}
-                href={"/about" + searchParamsUrl()}
-                passHref
-              >
-                About Us
-              </Link>
-              <Link
-                className={styles.link}
-                href={"/faq" + searchParamsUrl()}
-                passHref
-              >
-                FAQs
-              </Link>
-              <Link
-                className={styles.link}
-                href={"/contact" + searchParamsUrl()}
-                passHref
-              >
-                Contact
-              </Link>
+              <div className={styles.pill}>
+                {links.map((l) => (
+                  <Link
+                    key={l.href}
+                    className={`${styles.link} ${isActive(l.href) ? styles.active : ""}`}
+                    href={l.href + searchParamsUrl()}
+                    passHref
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+                {props.header ? (
+                  <Link
+                    className={`${styles.link} ${isActive("/account") ? styles.active : ""}`}
+                    href={"/account" + searchParamsUrl()}
+                    passHref
+                  >
+                    Account
+                  </Link>
+                ) : (
+                  ""
+                )}
+              </div>
               {props.header ? (
-                <Link
-                  className={styles.link}
-                  href={"/account" + searchParamsUrl()}
-                  passHref
-                >
-                  Account
-                </Link>
-              ) : (
-                ""
-              )}
-              {props.header ? (
-                <Button onClick={sentToLogin}>
+                <button type="button" className={styles.loginBtn} onClick={sentToLogin}>
                   {props.header ? "LOGOUT" : "LOGIN"}
-                </Button>
+                </button>
               ) : (
-                <Button
+                <button
+                  type="button"
+                  className={styles.loginBtn}
                   onClick={() => {
                     router.push("/login");
                   }}
                 >
+                  <span className={styles.loginDot} aria-hidden="true" />
                   LOGIN
-                </Button>
+                </button>
               )}
-
-              {/* {props.header ? (
-                <Button onClick={sentToLogin}>LOGOUT</Button>
-              ) : (
-                ""
-              )} */}
             </Nav>
           </Navbar.Collapse>
         </Container>

@@ -43,5 +43,8 @@
     "react-input-mask": "^2.0.4",
     "swiper": "^11.0.6"
   },
+  "engines": {
+    "node": "22.x"
+  },
   "proxy": "https://staging-api.trypureblue.com"
 }
