@@ -1,25 +1,182 @@
 @import "../../styles/variables.scss";
 
+$ink: #06112b;
+$cobalt: #2147ff;
+$mist: #eef3fb;
+$line: rgba(6, 17, 43, 0.09);
+$ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
 .container {
-  background-color: white;
-  padding: 10px 40px;
-  border-bottom: solid 1px $gray-1;
-  color: black;
+  background-color: rgba(250, 252, 255, 0.82);
+  backdrop-filter: saturate(1.6) blur(16px);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  padding: 10px 28px;
+  border-bottom: 1px solid transparent;
+  color: $ink;
+  font-family: var(--pb-font-body), "Poppins", sans-serif;
+  transition:
+    padding 300ms $ease-out,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
 
   @media (max-width: 992px) {
-    padding: unset;
+    padding: 8px 4px;
+  }
+}
+
+.scrolled {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  border-bottom-color: $line;
+  box-shadow: 0 10px 30px -24px rgba($ink, 0.5);
+
+  @media (max-width: 992px) {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+
+.navbar {
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.brand {
+  display: inline-flex;
+  transition: transform 160ms $ease-out;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.logo {
+  width: 150px;
+  object-fit: contain;
+  transition: width 300ms $ease-out;
+
+  .scrolled & {
+    width: 132px;
   }
 
-  @media (max-width: 550px) {
-    padding: 15px;
-    .collapse {
-      padding-top: 20px;
+  @media (max-width: 992px) {
+    width: 124px;
+
+    .scrolled & {
+      width: 118px;
     }
   }
 }
 
 .collapse {
   justify-content: end;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  @media (max-width: 992px) {
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 0 10px;
+  }
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(6, 17, 43, 0.045);
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 22px;
+    padding: 6px;
+  }
+}
+
+.link {
+  position: relative;
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: rgba($ink, 0.72);
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: $ink;
+      background: rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($cobalt, 0.5);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 992px) {
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+}
+
+.active {
+  color: $ink;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba($ink, 0.08), 0 0 0 1px $line;
+}
+
+.loginBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: $ink;
+  cursor: pointer;
+  transition:
+    transform 160ms $ease-out,
+    background-color 200ms ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: $cobalt;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($cobalt, 0.45);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 992px) {
+    padding: 14px 20px;
+  }
+}
+
+.loginDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ff0b0;
 }
 
 .desktop {
@@ -38,71 +195,58 @@
   }
 }
 
-.link {
-  margin: 0 15px;
-  a {
-    &::after {
-      display: none;
+.toggleBtn {
+  padding: 0 !important;
+}
+
+.burger {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $mist;
+
+  span {
+    position: absolute;
+    left: 13px;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: $ink;
+    transition: transform 260ms $ease-out;
+
+    &:first-child {
+      top: 18px;
     }
+
+    &:last-child {
+      top: 24px;
+    }
+  }
+}
+
+.burgerOpen span {
+  &:first-child {
+    transform: translateY(3px) rotate(45deg);
+  }
+
+  &:last-child {
+    transform: translateY(-3px) rotate(-45deg);
   }
 }
 
 .dropdownLink {
   &:hover,
   &:focus {
-    background-color: $primary-background;
+    background-color: $mist;
   }
 }
 
-.nav {
-  display: flex;
-  align-items: center;
-
-  @media (max-width: 992px) {
-    align-items: flex-start;
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .logo,
+  .burger span {
+    transition: none;
   }
-}
-
-.logo {
-  width: 170px;
-  object-fit: contain;
-
-  @media (max-width: 992px) {
-    width: 130px;
-  }
-}
-
-.toggle {
-  border-color: #ced4da !important;
-
-  &:focus {
-    border-color: $primary-color !important;
-    box-shadow: 0 0 0 0.25rem $primary-box-shadow !important;
-  }
-
-  @media (max-width: 992px) {
-    padding: 0.1166rem 0.75rem !important;
-    span {
-      width: 20px;
-      height: 20px;
-    }
-  }
-}
-
-.select {
-  text-transform: uppercase;
-  width: unset;
-  font-size: 14px;
-
-  @media (max-width: 992px) {
-    font-size: 12px !important;
-    padding: 0.25rem 2rem 0.25rem 0.5rem !important;
-  }
-}
-
-.navbar {
-  padding: 10px 0px;
-  font-family: "Poppins";
-  font-size: 14px;
-  font-weight: 600;
 }

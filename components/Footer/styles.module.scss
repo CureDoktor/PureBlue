@@ -1,77 +1,217 @@
-.footer {
-  background-color: #181818;
-  padding-top: 50px;
+$ink: #06112b;
+$cobalt: #2147ff;
+$azure: #3f8cff;
+$sky: #a7d6ff;
+$ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+.wrap {
+  font-family: var(--pb-font-body), "Poppins", sans-serif;
 }
+
+.disclaimerWrap {
+  width: min(1200px, 100% - 40px);
+  margin: 0 auto;
+}
+
+.main {
+  padding: 40px 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #6b7590;
+  max-width: 980px;
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 12px 12px;
+  border-radius: 32px;
+  color: #fff;
+  background: $ink;
+
+  @media (max-width: 640px) {
+    margin: 0 8px 8px;
+    border-radius: 24px;
+  }
+}
+
+.glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -340px;
+  width: 900px;
+  height: 500px;
+  margin-left: -450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($cobalt, 0.55), transparent 70%);
+  filter: blur(40px);
+}
+
+.inner {
+  width: min(1200px, 100% - 48px);
+  margin: 0 auto;
+  padding: 64px 0 28px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 48px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+.brandCol {
+  @media (max-width: 900px) {
+    grid-column: 1 / -1;
+  }
+}
+
 .image {
   display: block;
-  margin: auto;
+  width: 190px;
+  height: auto;
 }
-.imageContainer {
-  display: flex;
-  justify-content: center;
-  max-width: 400px;
-  margin: auto;
-  align-items: center;
-  @media (max-width: "380px") {
-    flex-direction: column;
-    gap: 20px;
- }
- flex-direction: row;
+
+.tagline {
+  margin: 18px 0 20px;
+  max-width: 300px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.62);
 }
+
+.legit {
+  display: inline-block;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+
+  img {
+    display: block;
+  }
+}
+
 .telephone {
-  text-align: center;
-  padding-bottom: 70px;
   p {
-    font-size: 13px;
-    line-height: 27px;
-    color: #ffffff;
+    margin: 0 0 8px;
+    font-size: 12px;
     font-weight: 700;
-    font-family: "Poppins";
-    padding-top: 40px;
-    margin-bottom: 0px;
-  }
-  a {
-    font-size: 22px;
-    line-height: 27px;
-    color: #0077f0;
-    font-weight: 700;
-    font-family: "Poppins";
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.5);
+
+    &:not(:first-child) {
+      margin-top: 28px;
+    }
   }
 }
+
+.number {
+  display: inline-block;
+  font-family: var(--pb-font-display), "Poppins", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  background: linear-gradient(90deg, #fff, $sky);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: opacity 200ms ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  img {
+    width: 58px;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+
 .links {
-  text-align: center;
-  a {
-    padding: 25px;
-    font-size: 13px;
-    line-height: 27px;
-    color: #9e9e9e;
-    font-weight: 400;
-    font-family: "Poppins";
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 4px 16px;
+}
+
+.link {
+  position: relative;
+  justify-self: start;
+  padding: 6px 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 200ms ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms $ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: #fff;
+
+      &::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
   }
 }
-.footerRow {
-  padding: 0px 10px 20px 10px;
-  border-bottom: 1px solid #4d4d4d;
-  margin-bottom: 20px;
+
+.wordmark {
+  margin-top: 56px;
+  font-family: var(--pb-font-display), "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: clamp(72px, 19vw, 260px);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
 }
+
 .copyright {
-  text-align: center;
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 13px;
-  line-height: 27px;
-  color: #9e9e9e;
-  font-weight: 400;
-  font-family: "Poppins";
-  padding-bottom: 30px;
-  margin-bottom: 0px;
+  color: rgba(255, 255, 255, 0.5);
 }
-@media screen and (max-width: 550px) {
-  .link {
-    display: block;
-  }
-  .links a {
-    display: block;
-    padding: 5px;
-    width: 45%;
-    float: left;
+
+@media (prefers-reduced-motion: reduce) {
+  .link::after {
+    transition: none;
   }
 }
